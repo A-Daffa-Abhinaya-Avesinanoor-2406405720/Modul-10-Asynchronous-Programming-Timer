@@ -104,11 +104,22 @@ fn main() {
         TimerFuture::new(Duration::new(2, 0)).await;
         println!("Daffa's computer: done!");
     });
+    spawner.spawn(async {
+        println!("Daffa's computer: howdy!");
+        // Wait for our timer future to complete after two seconds.
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Daffa's computer: done!");
+    });
+    spawner.spawn(async {
+        println!("Daffa's computer: howdy!");
+        // Wait for our timer future to complete after two seconds.
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Daffa's computer: done!");
+    });
     println!("Daffa's computer: spawning task.");
-
     // Drop the spawner so that our executor knows it is finished and won't
     // receive more incoming tasks to run.
-    drop(spawner);
+    // drop(spawner);
 
     // Run the executor until the task queue is empty.
     // This will print "howdy!", pause, and then print "done!".
